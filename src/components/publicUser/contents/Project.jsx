@@ -5,9 +5,12 @@ import useFetchProject from '../../hooks/useFetchProject'
 
 const Project = () => {
   useFetchProject()
-  const project = useSelector((store) => store.project)
+  let project = useSelector((store) => store.project);
+ 
+  if(!project) return ;
+  project = [...project].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
   return (
-    <div>
+    <div  style={{ fontFamily: "var(--font-roboto)" }}>
       <h1 className='text-bold text-2xl m-3 pl-5'>Project</h1>
       <div className='flex flex-wrap  m-2 p-2'>
         {project && project.map((item, index) => {
@@ -23,9 +26,9 @@ const Project = () => {
                 <h2 className="card-title">{title}</h2>
                 <p>{description}</p>
                 <div className="card-actions justify-end">
-                  <a href={backEndUrl} className='btn btn-primary' target='new'>Backend Code</a>
-                  <a href={frontEndUrl} className='btn btn-primary' target='new'>Frontend Code</a>
                   <a href={liveProjectUrl} className='btn btn-primary' target='new'>Live demo</a>
+                  <a href={frontEndUrl} className='btn btn-primary' target='new'>Frontend Code</a>
+                  <a href={backEndUrl} className='btn btn-primary' target='new'>Backend Code</a>
                 </div>
               </div>
             </div>

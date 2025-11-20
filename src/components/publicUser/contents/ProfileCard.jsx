@@ -6,7 +6,7 @@ const ProfileCard = () => {
   if (!user) return null
   let { name, description, designation, profileImageUrl, cityPreference, locationPreference } = user
   return (
-    <div>
+    <div   style={{ fontFamily: "var(--font-roboto)" }}>
       {user &&
         <div className='flex flex-row'>
           <div className='flex-3 w-96 card-body'>

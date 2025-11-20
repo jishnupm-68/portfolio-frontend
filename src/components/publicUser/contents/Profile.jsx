@@ -3,7 +3,7 @@ import ProfileCard from './ProfileCard'
 
 const Profile = () => {
   return (
-    <div>
+    <div >
       <ProfileCard />
     </div>
   )
