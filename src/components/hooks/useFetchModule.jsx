@@ -10,6 +10,7 @@ const useFetchModule = () => {
     const dispatch = useDispatch()
     const fetchModule = async ()=>{
         try {
+            
             const res = await axios.get(BASE_URL+"/user/npmModules",
                 {withCredentials:true}
             )
@@ -17,7 +18,7 @@ const useFetchModule = () => {
              const {techStack } = res?.data?.data
             dispatch(addModule(techStack))
         } catch (error) {
-            console.log(error)
+            console.log("error: ",error)
         }
     }
     useEffect(()=>{fetchModule()},[])

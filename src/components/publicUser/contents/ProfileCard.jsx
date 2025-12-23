@@ -10,7 +10,7 @@ const ProfileCard = () => {
       {user &&
         <div className='flex flex-row'>
           <div className='flex-3 w-96 card-body'>
-            <img src={profileImageUrl} alt="" className='' />
+            <img src={profileImageUrl} alt="" className='rounded-2xl hover:scale-x-110' />
           </div>
           <div className="card bg-base-100  flex-9 ">
             <div className="card-body">

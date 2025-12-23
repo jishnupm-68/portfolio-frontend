@@ -6,6 +6,7 @@ import validator from "validator"
 import { addUser } from '../../../utils/userSlice';
 import DropDown from './DropDown';
 import InputWithLabel from '../education/InputWithLabel';
+import ImageHandler from '../ImageHandler/ImageHandler';
 
 const AdminProfile = () => {
   const [name, setName] = useState("")
@@ -19,6 +20,7 @@ const AdminProfile = () => {
   const [cityPreference, setCityPreference] = useState("")
   const [response, setResponse] = useState("")
   const [error, setError] = useState("")
+  const [croppedAreaPixelsParent, setCroppedAreaPixelsParent ] = useState()
   const dispatch = useDispatch();
 
   const fetchUser = async () => {
@@ -48,7 +50,6 @@ const AdminProfile = () => {
     try {
       if (!name || !age || !gender || !description || !designation || !contactEmail || !profileImageUrl || !locationPreference || !cityPreference) throw new Error("Field cannot be empty")
       if (!validator.isEmail(contactEmail)) throw new Error("Email is invalid")
-      if (!validator.isURL(profileImageUrl)) throw new Error("Profile image url is invalid")
       return true
     } catch (error) {
       setError(error?.message)
@@ -60,7 +61,7 @@ const AdminProfile = () => {
     const updateUser = async () => {
       try {
         if (result) {
-          const updateProfile = await axios.patch(BASE_URL + "/user/profile", { name, age, gender, description, designation, contactEmail, profileImageUrl, locationPreference, cityPreference }, { withCredentials: true })
+          const updateProfile = await axios.patch(BASE_URL + "/user/profile", { name, age, gender, description, designation, contactEmail, profileImageUrl, locationPreference, cityPreference ,croppedAreaPixels:croppedAreaPixelsParent}, { withCredentials: true })
           setResponse(updateProfile?.data?.message)
         }
       } catch (error) {
@@ -151,6 +152,12 @@ const AdminProfile = () => {
               value={profileImageUrl} setValue={setProfileImageUrl}
               optional={""}
             />
+            <div>
+              <ImageHandler setValue={setProfileImageUrl}
+            setCroppedAreaPixelsParent={setCroppedAreaPixelsParent}/>
+            <p>Current image: </p>
+            <img src={profileImageUrl} alt="" />
+            </div>
             <div>
               {error && <div role="alert" className="alert alert-vertical alert-error dark:text-gray-50 my-1">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
