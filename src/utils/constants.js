@@ -1,6 +1,4 @@
-export const BASE_URL = 
-location.hostname==="localhost" ? "http://localhost:3000" :"/api" 
-
+export const BASE_URL = import.meta.env.VITE_API_URL
 
 export const SKILL_CATEGORIES = ["programming languages", "frameworks", "databases", "tools", "others", "frontend", "backend", "version control", "cloud platforms"];
 export const PROFICIENCY_LEVELS = ["beginner", "intermediate", "advanced", "expert"];
