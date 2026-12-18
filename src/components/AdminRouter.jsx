@@ -17,32 +17,31 @@ import EditProject from './admin/project/EditProject'
 
 const AdminRouter = [
     {
-        path: "/admin/login", element: <Login />
+        path: "/admin/login",
+        element: <Login />
     },
     {
+        path: "/admin",
         element: <ProtectRoute />,
         children: [
             {
-                path: "admin", element: <AdminBody />,
+                element: <AdminBody />,
                 children: [
-                    { path: "/admin/profile", element: <AdminProfile /> },
-                    { path: "/admin/skill", element: <Skill /> },
-                    { path: "/admin/skill/addSkill", element: <AddSkill /> },
-                    { path: "/admin/education", element: <Education /> },
-                    { path: "/admin/education/addEducation", element: <AddEducation /> },
-                    { path: "/admin/education/editEducation", element: <EditEducation /> },
-                    { path: "/admin/project", element: <Project /> },
-                    { path: "/admin/project/addProject", element: <AddProject /> },
-                    { path: "/admin/project/editProject", element: <EditProject /> },
-                    { path: "/admin/npmModule", element: <NpmModule /> },
-                    { path: "/admin/npmModule/addNpmModule", element: <AddNpmModule /> }
+                    { path: "profile", element: <AdminProfile /> },
+                    { path: "skill", element: <Skill /> },
+                    { path: "skill/addSkill", element: <AddSkill /> },
+                    { path: "education", element: <Education /> },
+                    { path: "education/addEducation", element: <AddEducation /> },
+                    { path: "education/editEducation", element: <EditEducation /> },
+                    { path: "project", element: <Project /> },
+                    { path: "project/addProject", element: <AddProject /> },
+                    { path: "project/editProject", element: <EditProject /> },
+                    { path: "npmModule", element: <NpmModule /> },
+                    { path: "npmModule/addNpmModule", element: <AddNpmModule /> }
                 ]
             }
         ]
-    },
-]
+    }
+];
 
-export default AdminRouter
-
-
-
+export default AdminRouter;
